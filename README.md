@@ -1,6 +1,6 @@
 # La Liada
 
-A silly game for learning Spanish, made for a Year 8 advanced class. Students fix broken jokes
+A silly game for learning Spanish, made for a Grade 8 advanced class. Students fix broken jokes
 and pick endings for small disasters, while a sarcastic rubber glove hosts the show.
 It follows the units of *Nuevo Reporteros Internacionales 3* in topic and grammar, with original
 sentences (nothing is copied from the book).
