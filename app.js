@@ -41,6 +41,7 @@ function load() {
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const bare = (s) => s.replace(/[.,:»]+$/, '');
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
 const chip = (lv) => `<span class="chip l${lv}">${P.LEVELS[lv]}</span>`;
 
@@ -190,7 +191,7 @@ function roundView() {
     head = it.k === 'fix' ? it.say : it.opts[0][1];
     why = it.k === 'fix' ? it.why : it.opts[0][2];
     mean = it.en;
-    if (q.gaveUp) head = `Era «${it.fix.replace(/,$/, '')}».`;
+    if (q.gaveUp) head = `Era «${bare(it.fix)}».`;
   } else if (q.tries) {
     head = 'Todavía no.'; why = 'Not quite. Look at the crossed-out piece and think about the rule.';
     if (q.hint) mean = it.en;
@@ -203,12 +204,14 @@ function roundView() {
     why = q.hint ? '' : q.kind === 'type' ? 'Type the right word or words. Missing accents are OK, but I’ll notice.' : it.k === 'fix' ? 'One piece is wrong. Tap it.' : 'Only one ending works.';
     if (q.hint) mean = it.en;
   }
+  const shown = APP.easy && it.k === 'fix';   // beginners see what the broken joke means from the start
+  if (shown) mean = it.en;
   const pose = q.done ? (q.gaveUp ? 'open' : 'thumb') : q.tries || lastPick !== undefined ? 'open' : 'point';
   const button = q.done
     ? `<button class="btn ink" type="button" data-act="next">${i + 1 < items.length ? 'Siguiente' : 'Terminar la ronda'}</button>`
-    : `<div class="two">${q.tries >= 2 ? '<button class="btn line" type="button" data-act="give">Ver la respuesta</button>' : q.hint ? '' : '<button class="btn line" type="button" data-act="hint">Una pista</button>'}
+    : `<div class="two">${q.tries >= 2 ? '<button class="btn line" type="button" data-act="give">Ver la respuesta</button>' : q.hint || shown ? '' : '<button class="btn line" type="button" data-act="hint">Una pista</button>'}
        <button class="btn line" type="button" data-act="review">Repaso</button></div>`;
-  const ojo = !q.done ? '' : q.accent ? ojoCard({ t: it.fix.replace(/,$/, ''), en: 'Right, but don’t forget the accent. I saw that.', ex: [] }, 'pop')
+  const ojo = !q.done ? '' : q.accent ? ojoCard({ t: bare(it.fix), en: 'Right, but don’t forget the accent. I saw that.', ex: [] }, 'pop')
     : OJO_FOR[it.id] ? ojoCard(OJOS[OJO_FOR[it.id]], 'pop') : '';
   return `<div class="screen round" style="--bg:${ROUND_COLORS[q.kind]}">
     <div class="bar"><span class="dots" role="img" aria-label="Chiste ${i + 1} de ${items.length}">${items.map((_, j) => `<i class="${j <= i ? 'on' : ''}"></i>`).join('')}</span><a href="#/">Salir</a></div>

@@ -1,5 +1,5 @@
 # Plays the app like a student on a phone: every level, the final, the revision windows, ¡Ojo! and the progress screen. Fails on any page error and saves screenshots to look over.
-# pip install playwright && python3 tools/smoke.py . /tmp/smoke
+# pip install playwright && python3 tools/smoke.py . /tmp/smoke   (add 'adv,b7/' to play only some of the apps)
 import sys, threading, http.server, functools, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -10,7 +10,8 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_port}/'
 errs = []
 import subprocess
-UNITS = {'': 2, 'g7/': 1, 'g8/': 1}   # app folder: the unit it starts on
+UNITS = {'': 2, 'g7/': 1, 'g8/': 1, 'b7/': 1, 'b8/': 1}   # app folder: the unit it starts on
+if len(sys.argv) > 3: UNITS = {f: UNITS[f] for f in sys.argv[3].replace('adv', '').split(',')}   # only some apps: 'adv,b7/'
 def items(folder):
     js = f"import('{(APP / folder / 'content.js').as_uri()}').then((m) => console.log(JSON.stringify({{ key: m.APP.key, items: m.ITEMS }})))"
     return json.loads(subprocess.check_output(['node', '--input-type=module', '-e', js], text=True))

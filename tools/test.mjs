@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import * as P from '../progress.js';
 
-for (const file of ['content.js', 'g7/content.js', 'g8/content.js']) {
+for (const file of ['content.js', 'g7/content.js', 'g8/content.js', 'b7/content.js', 'b8/content.js']) {
 const { APP, UNITS, SKILLS, ITEMS, ALSO, OJOS, OJO_FOR, REVIEW } = await import('../' + file);
 assert(APP.key && APP.tag && APP.badge);
 const ids = new Set();
