@@ -7,3 +7,4 @@
 - No student accounts or personal data unless the teacher asks; progress stays in localStorage.
 - Before every push: `node tools/test.mjs` and `python3 tools/smoke.py . /tmp/smoke`, then look at the screenshots.
 - Ship by bumping `VERSION` in `sw.js`.
+- When the icon changes, give the icon files a new name (index.html, manifest, sw.js): phones cache icons by address.

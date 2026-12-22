@@ -1,8 +1,8 @@
 // Offline support. Network first, so a new version shows up as soon as it's published;
 // the cache is only used when the phone is offline (or the network is very slow).
 // When you change any file, bump VERSION so phones pick up the new one.
-const VERSION = 'laliada-v2';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'content.js', 'progress.js', 'fonts/rubik.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'laliada-v3';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'content.js', 'progress.js', 'fonts/rubik.woff2', 'manifest.webmanifest', 'icons/icon-192-g8.png', 'icons/icon-512-g8.png', 'icons/apple-touch-icon-g8.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
