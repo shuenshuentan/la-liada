@@ -1,0 +1,17 @@
+{
+  "name": "La Liada 8",
+  "short_name": "La Liada 8",
+  "description": "Intermediate Spanish for Grade 8: fix broken jokes, unit by unit.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#7B4DFF",
+  "theme_color": "#7B4DFF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

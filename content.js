@@ -5,8 +5,14 @@
 // ITEMS   the questions. Two kinds:
 //   fix  "Este chiste está roto": w = the sentence in pieces, bad = index of the wrong piece (from 0), fix = the right one
 //   end  "Acaba el desastre": stem = the start, opts = [text, what the host says, why (English)]; the FIRST option is the right one
+// `fix` items are also used in level 3 ("Escríbelo"), where the student types the right piece.
+// ALSO lists other answers that are fine there. OJOS are the exceptions, OJO_FOR says which question shows which one.
+// REVIEW is the text of the revision windows (a words skill has one per lesson: pal1, pal2, pal3).
 // Every item also has: id (never reuse or rename one: progress is saved under it), s = skill, l = lesson (1–3),
 // en = what it means in English (shown as the hint). `fix` items also have say (host) and why (English).
+
+// What makes this app this app. key = where progress is saved: never change it.
+export const APP = { key: 'laliada-v1', tag: 'Advanced Spanish, Grade 8', badge: '8' };
 
 export const UNITS = [
   { n: 1, name: 'El futuro', lessons: [['Cómo será el mundo', 'será, habrá'], ['Estudios y profesiones', 'me gustaría ser'], ['Buscar trabajo', 'si + presente']] },
@@ -26,7 +32,7 @@ export const SKILLS = {
   past: { u: 2, name: 'abría o abrió', en: 'Abría sets the scene or was a habit. Abrió happened once and finished.', ex: 'De repente, mi madre abrió la puerta.' },
   ger: { u: 2, name: 'estaba durmiendo', en: 'What was going on at that moment: estaba + -ando or -iendo.', ex: 'Estaba durmiendo en clase.' },
   con: { u: 2, name: 'mientras, de repente', en: 'The words that hold a story together.', ex: 'Mientras comía, sonó el teléfono.' },
-  pal: { u: 2, name: 'Palabras', en: 'Books, reactions and nature.', ex: '¡Qué fuerte! Una serpiente.' },
+  pal: { u: 2, words: true, name: 'Palabras', en: 'Books, reactions and nature.', ex: '¡Qué fuerte! Una serpiente.' },
 };
 
 export const ITEMS = [
@@ -53,6 +59,10 @@ export const ITEMS = [
     ['donde duermo con los ojos abiertos.', 'Un gran talento.', 'It happens IN a place, so use donde.'],
     ['que duermo con los ojos abiertos.', '¿Duermes el instituto?', 'You sleep IN it, so you need donde.'],
     ['cuando duermo con los ojos abiertos.', 'Es un lugar, no una hora.', 'Cuando is for time. This is a place: donde.']] },
+  { id: 'r11', k: 'fix', s: 'rel', l: 1, w: ['No conozco', 'la ciudad', 'que', 'vives,', 'pero', 'huele', 'a queso.'], bad: 2, fix: 'donde', say: 'Buen sitio.', why: 'You live IN the city, so use donde.', en: 'I don’t know the city where you live, but it smells of cheese.' },
+  { id: 'r12', k: 'fix', s: 'rel', l: 1, w: ['Tengo', 'una amiga', 'donde', 'habla', 'con', 'los semáforos.'], bad: 2, fix: 'que', say: 'Y le contestan.', why: 'A friend is a person, so use que.', en: 'I have a friend who talks to traffic lights.' },
+  { id: 'r13', k: 'fix', s: 'rel', l: 1, w: ['Es', 'el restaurante', 'donde', 'más', 'me gusta,', 'pero', 'hay fantasmas.'], bad: 2, fix: 'que', say: 'El camarero atraviesa paredes.', why: 'You like the restaurant itself. Nothing is happening IN it, so use que.', en: 'It’s the restaurant I like most, but there are ghosts.' },
+  { id: 'r14', k: 'fix', s: 'rel', l: 1, w: ['Este', 'es', 'el sofá', 'que', 'mi padre', 've el fútbol', 'dormido.'], bad: 3, fix: 'donde', say: 'No le quites el mando.', why: 'He watches football ON the sofa. It’s the place, so use donde.', en: 'This is the sofa where my dad watches football asleep.' },
 
   // ── abría / abrió ────────────────────────────────────────────
   { id: 'p1', k: 'fix', s: 'past', l: 2, w: ['De repente,', 'mi madre', 'abría', 'la puerta', 'y yo', 'dejé', 'de bailar.'], bad: 2, fix: 'abrió', say: 'Ella lo vio todo.', why: 'De repente means suddenly. It happened once, in one go: abrió.', en: 'Suddenly my mum opened the door and I stopped dancing.' },
@@ -87,6 +97,8 @@ export const ITEMS = [
     ['íbamos al pueblo en burro.', 'El burro conducía mejor.', 'Every summer is a habit: íbamos.'],
     ['fuimos al pueblo en burro.', '¿Una vez, en todos los veranos?', 'Fuimos = one trip. Every summer needs íbamos.'],
     ['iremos al pueblo en burro.', 'El burro ya está jubilado.', 'Iremos = we will go. You’re remembering your childhood.']] },
+  { id: 'p15', k: 'fix', s: 'past', l: 2, w: ['En', 'la clase', 'habían', 'treinta', 'alumnos', 'y una cabra.'], bad: 2, fix: 'había', say: 'La cabra sacó buenas notas.', why: 'Había means both “there was” and “there were”. It stays the same.', en: 'In the class there were thirty students and a goat.' },
+  { id: 'p16', k: 'fix', s: 'past', l: 2, w: ['Ayer', 'conocía', 'a mi vecino', 'nuevo.', 'Es', 'un mago', 'muy malo.'], bad: 1, fix: 'conocí', say: 'Perdió a su conejo.', why: 'You met him once, yesterday: conocí.', en: 'Yesterday I met my new neighbour. He’s a very bad magician.' },
 
   // ── estaba + gerundio ────────────────────────────────────────
   { id: 'g1', k: 'fix', s: 'ger', l: 2, w: ['Estaba', 'dormir', 'en clase', 'cuando', 'el profe', 'dijo', 'mi nombre.'], bad: 1, fix: 'durmiendo', say: 'Presente. Más o menos.', why: 'After estaba, the verb ends in -ando or -iendo. Dormir also changes o to u.', en: 'I was sleeping in class when the teacher said my name.' },
@@ -110,6 +122,8 @@ export const ITEMS = [
     ['estaba escuchando música.', 'Reguetón, por supuesto.', 'Estaba + escuchando: it was busy doing that.'],
     ['estaba escuchado música.', 'Cuac… casi.', 'Escuchado = listened. After estaba use escuchando.'],
     ['estaba escuchar música.', 'El pato no te entiende.', 'After estaba, escuchar becomes escuchando.']] },
+  { id: 'g10', k: 'fix', s: 'ger', l: 2, w: ['Estaba', 'pediendo', 'una pizza', 'cuando', 'llamó', 'mi madre.'], bad: 1, fix: 'pidiendo', say: 'Ella también quería pizza.', why: 'Pedir changes its e to i: pidiendo.', en: 'I was ordering a pizza when my mum called.' },
+  { id: 'g11', k: 'fix', s: 'ger', l: 2, w: ['Me gusta', 'bailando', 'en la cocina', 'cuando', 'nadie', 'me mira.'], bad: 1, fix: 'bailar', say: 'La nevera te mira.', why: 'After me gusta, Spanish uses the infinitive: bailar.', en: 'I like dancing in the kitchen when nobody is watching me.' },
 
   // ── conectores ───────────────────────────────────────────────
   { id: 'c1', k: 'fix', s: 'con', l: 3, w: ['De repente', 'comía,', 'sonó', 'el teléfono:', 'era', 'mi otro', 'teléfono.'], bad: 0, fix: 'Mientras', say: 'No contestes.', why: 'Two things at the same time: mientras = while.', en: 'While I was eating, the phone rang: it was my other phone.' },
@@ -137,6 +151,10 @@ export const ITEMS = [
     ['Al final, estaban en mi cabeza.', 'Yo las veía. No dije nada.', 'Al final = in the end. It closes the story.'],
     ['Un día, estaban en mi cabeza.', 'La historia ya empezó.', 'Un día starts a story. To finish it: al final.'],
     ['Para empezar, estaban en mi cabeza.', '¿Empezar? ¡Si es el final!', 'Para empezar = to begin with. To finish: al final.']] },
+  { id: 'c11', k: 'fix', s: 'con', l: 3, w: ['Estaba', 'lloviendo,', 'como', 'abrí', 'el paraguas', 'dentro de casa.'], bad: 2, fix: 'así que', say: 'Por si acaso.', why: 'The rain is the reason, the umbrella is the result: así que = so.', en: 'It was raining, so I opened my umbrella inside the house.' },
+  { id: 'c12', k: 'fix', s: 'con', l: 3, w: ['Porque', 'no tenía', 'dinero,', 'pagué', 'con', 'una canción.'], bad: 0, fix: 'Como', say: 'Me devolvieron el cambio.', why: 'When the reason comes first, start with como.', en: 'As I had no money, I paid with a song.' },
+  { id: 'c13', k: 'fix', s: 'con', l: 3, w: ['Al', 'salí', 'del cine,', 'ya', 'tenía', 'barba.'], bad: 1, fix: 'salir', say: 'Era una película muy larga.', why: 'Al is followed by the infinitive: al salir.', en: 'When I came out of the cinema, I already had a beard.' },
+  { id: 'c14', k: 'fix', s: 'con', l: 3, w: ['Mientras', 'mi padre', 'roncó,', 'el perro', 'ponía', 'música.'], bad: 2, fix: 'roncaba', say: 'Para no oírlo.', why: 'Two things going on at the same time: roncaba, ponía.', en: 'While my dad was snoring, the dog was putting music on.' },
 
   // ── palabras ─────────────────────────────────────────────────
   { id: 'v1', k: 'end', s: 'pal', l: 1, stem: 'Lo leí en una noche. No pude parar. El libro…', en: 'I read it in one night. I couldn’t stop. The book hooked me.', opts: [
@@ -208,3 +226,65 @@ export const ITEMS = [
     ['una reseña.', 'Los dioses no dan estrellas.', 'Reseña = review. An old magical story is una leyenda.'],
     ['una oferta de trabajo.', 'Se busca dios con experiencia.', 'That’s a job advert. An old magical story is una leyenda.']] },
 ];
+
+// Level 3: other correct answers when students type.
+export const ALSO = {
+  r2: ['en el que', 'en que'], r3: ['en la que', 'en que'], r9: ['en la que', 'en que'], r11: ['en la que', 'en que'], r14: ['en el que', 'en que'],
+  p2: ['se comió'], c1: ['cuando'], c3: ['por eso', 'entonces'], c4: ['luego', 'entonces'], c5: ['entraba'], c11: ['por eso', 'entonces'], c14: ['estaba roncando'],
+};
+
+// ¡Ojo! The exceptions. t = the trap in Spanish, en = what to watch out for, ex = examples.
+export const OJOS = {
+  rel1: { s: 'rel', t: 'el restaurante que, el restaurante donde', en: 'A place can take que too, if you’re talking about the place itself and not what happens there.', ex: ['El restaurante que me gusta.', 'El restaurante donde como.'] },
+  rel2: { s: 'rel', t: 'la serie que me gusta', en: 'English can drop “that”: “the series I like”. Spanish never drops que.', ex: ['La serie que me gusta.', 'El chico que conocí.'] },
+  rel3: { s: 'rel', t: 'donde, dónde', en: 'Dónde has an accent only in questions.', ex: ['¿Dónde vives?', 'La casa donde vivo.'] },
+  past1: { s: 'past', t: 'vi, dio, fue, hizo', en: 'Most verbs have an accent here (comió, abrió), but these don’t.', ex: ['Vi un fantasma.', 'Me dio miedo.', 'Hizo frío.'] },
+  past2: { s: 'past', t: 'era, iba, veía', en: 'Only three verbs are irregular in the imperfecto: ser, ir and ver. That’s all of them!', ex: ['Era pequeño.', 'Iba al colegio.', 'Veía dibujos animados.'] },
+  past3: { s: 'past', t: 'fui = fui', en: 'Ser and ir are identical in the indefinido. The rest of the sentence tells you which one it is.', ex: ['Fui al cine. (ir)', 'Fui el primero. (ser)'] },
+  past4: { s: 'past', t: 'había un gato, había mil gatos', en: 'Había never becomes habían when it means “there were”.', ex: ['Había una cabra.', 'Había treinta alumnos.'] },
+  past5: { s: 'past', t: 'conocía, conocí', en: 'Some verbs change meaning. Conocía = I knew. Conocí = I met. Sabía = I knew. Supe = I found out.', ex: ['Ya conocía a Leo.', 'Ayer conocí a Leo.'] },
+  ger1: { s: 'ger', t: 'durmiendo, pidiendo, diciendo', en: 'Some -ir verbs change a vowel: o becomes u, e becomes i.', ex: ['dormir: durmiendo', 'pedir: pidiendo', 'decir: diciendo'] },
+  ger2: { s: 'ger', t: 'leyendo, oyendo, yendo', en: 'Between two vowels, the i becomes y. Ir does it too.', ex: ['leer: leyendo', 'oír: oyendo', 'ir: yendo'] },
+  ger3: { s: 'ger', t: 'Me gusta bailar', en: 'English “-ing” isn’t always -ando. After me gusta, use the infinitive.', ex: ['Me gusta bailar.', 'Estaba bailando.'] },
+  ger4: { s: 'ger', t: 'me estaba duchando, estaba duchándome', en: 'Me, te and se can go before or after. If they go after, add an accent.', ex: ['Me estaba duchando.', 'Estaba duchándome.'] },
+  con1: { s: 'con', t: 'al llegar, cuando llegué', en: 'Al takes the infinitive. Cuando takes a verb with a person. They mean the same.', ex: ['Al llegar a casa, comí.', 'Cuando llegué a casa, comí.'] },
+  con2: { s: 'con', t: 'mientras + imperfecto', en: 'In a story, mientras is for something in progress, so it usually takes the imperfecto.', ex: ['Mientras comía, sonó el teléfono.'] },
+  con3: { s: 'con', t: 'como, porque', en: 'Both give the reason. Como goes first in the sentence, porque goes in the middle.', ex: ['Como llovía, no salí.', 'No salí porque llovía.'] },
+  con4: { s: 'con', t: 'como, cómo', en: 'Cómo with an accent means “how”. Como without one means “as” or “like”.', ex: ['¿Cómo estás?', 'Grité como una cabra.'] },
+  pal1: { s: 'pal', l: 1, t: 'ser aburrido, estar aburrido', en: 'Es aburrido = he is boring. Está aburrido = he is bored. Don’t mix them up in front of your teacher.', ex: ['El libro es aburrido.', 'Estoy aburrido.'] },
+  pal2: { s: 'pal', l: 2, t: 'pasarlo bien', en: 'Don’t forget the lo. “Pasamos bien” is not enough.', ex: ['Lo pasamos muy bien.', '¿Lo pasaste bien?'] },
+  pal3: { s: 'pal', l: 3, t: 'el agua fría', en: 'Agua is feminine, but it takes el in the singular because it starts with a stressed a.', ex: ['El agua está fría.', 'Las aguas están frías.'] },
+};
+export const OJO_FOR = {
+  r6: 'rel1', r13: 'rel1', r10: 'rel2', r3: 'rel3',
+  p4: 'past1', p7: 'past3', p5: 'past2', p13: 'past2', p15: 'past4', p16: 'past5',
+  g1: 'ger1', g10: 'ger1', g5: 'ger2', g11: 'ger3',
+  c2: 'con1', c5: 'con1', c9: 'con1', c13: 'con1', c14: 'con2', c1: 'con2', c7: 'con3', c12: 'con3',
+  v2: 'pal1', v9: 'pal2', v17: 'pal3',
+};
+
+// Revision windows. Pages: t = title, en = the explanation, ex = [Spanish, English] rows. The skill's OJOS are added at the end.
+export const REVIEW = {
+  rel: [
+    { t: 'que', en: 'Use que for people and things. It means “who”, “that” or “which”.', ex: [['un libro que me hace llorar', 'a book that makes me cry'], ['un profe que canta', 'a teacher who sings']] },
+    { t: 'donde', en: 'Use donde for places where something happens. Can you say “in it” or “on it”? Then it’s donde.', ex: [['la casa donde vivo', 'the house where I live'], ['un pueblo donde no hay wifi', 'a village where there’s no wifi']] },
+  ],
+  past: [
+    { t: 'abrió', en: 'It happened and it finished. These move the story forward.', ex: [['Mi madre abrió la puerta.', 'My mum opened the door.'], ['ayer, anoche, de repente', 'clue words']] },
+    { t: 'abría', en: 'The scene, a description or a habit. The camera is just looking around.', ex: [['Eran las tres y todos dormían.', 'It was three and everyone was asleep.'], ['siempre, todos los días, antes', 'clue words']] },
+    { t: 'Los dos juntos', en: 'The scene first, then the event that interrupts it.', ex: [['Iba en el autobús y una vaca subió.', 'I was on the bus and a cow got on.']] },
+    { t: 'Las formas', en: 'With yo. First the event, then the scene.', ex: [['hablar', 'hablé, hablaba'], ['comer', 'comí, comía'], ['abrir', 'abrí, abría']] },
+  ],
+  ger: [
+    { t: 'estaba + -ando, -iendo', en: 'What was going on at that exact moment.', ex: [['Estaba bailando.', 'I was dancing.'], ['Estaban comiendo.', 'They were eating.']] },
+    { t: '¿Cómo se hace?', en: '-ar verbs end in -ando. -er and -ir verbs end in -iendo.', ex: [['bailar', 'bailando'], ['comer', 'comiendo'], ['escribir', 'escribiendo']] },
+  ],
+  con: [
+    { t: 'Empezar y seguir', en: 'Start the story and keep it moving.', ex: [['un día', 'one day'], ['primero', 'first'], ['después', 'then'], ['mientras', 'while']] },
+    { t: 'La sorpresa y el final', en: 'Every good story needs both.', ex: [['de repente', 'suddenly'], ['al final', 'in the end'], ['en resumen', 'in short']] },
+    { t: 'Por qué', en: 'Reasons and results.', ex: [['Como tenía hambre, comí.', 'As I was hungry, I ate.'], ['Tenía hambre, así que comí.', 'I was hungry, so I ate.']] },
+  ],
+  pal1: [{ t: 'Libros y películas', en: 'Words for lesson 1.', ex: [['una reseña', 'a review'], ['una novela policíaca', 'a detective novel'], ['una biografía', 'a biography'], ['Me enganchó.', 'It hooked me.'], ['¡Es un rollo!', 'It’s so boring!']] }],
+  pal2: [{ t: 'Reaccionar', en: 'What to say when someone tells you a story.', ex: [['¡No te lo vas a creer!', 'You won’t believe it!'], ['¡Qué fuerte!', 'No way!'], ['¡Qué vergüenza!', 'How embarrassing!'], ['Lo pasamos muy bien.', 'We had a great time.']] }],
+  pal3: [{ t: 'Naturaleza y leyendas', en: 'Words for lesson 3.', ex: [['la cascada', 'the waterfall'], ['la laguna', 'the small lake'], ['el arcoíris', 'the rainbow'], ['la mariposa', 'the butterfly'], ['la serpiente', 'the snake'], ['el copo de nieve', 'the snowflake']] }],
+};

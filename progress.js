@@ -8,7 +8,7 @@
 export const LEVELS = ['Sin empezar', 'Ni idea', 'Casi', 'Lo tienes'];
 const WAIT = [1, 1, 2, 14];   // days until a skill comes back, by score
 
-export const blank = () => ({ v: 1, days: {}, q: {}, finals: {}, rounds: 0 });
+export const blank = () => ({ v: 1, days: {}, q: {}, lv: {}, seen: {}, finals: {}, rounds: 0 });
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const toDate = (key) => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d, 12); };
 export const addDays = (key, n) => { const d = toDate(key); d.setDate(d.getDate() + n); return dayKey(d); };
@@ -48,7 +48,19 @@ export function currentLesson(state, unit) {
   const i = unit.lessons.findIndex((l) => l[2].some((s) => level(state, s) < 2));
   return i < 0 ? unit.lessons.length : i + 1;
 }
-export const finalOpen = (state, unit) => unit.lessons.every((l) => l[2].every((s) => level(state, s) >= 2));
+// Each lesson has three levels: 1 choose the ending, 2 fix the joke, 3 type it. 6 of 8 right first time passes a level.
+export const PASS = 6;
+export const passed = (state, u, lesson, n) => (state.lv[`${u}-${lesson}-${n}`] || 0) >= PASS;
+export const levelOpen = (state, u, lesson, n) => n === 1 || passed(state, u, lesson, n - 1);
+export const finalOpen = (state, unit) => unit.lessons.every((_, i) => [1, 2, 3].every((n) => passed(state, unit.n, i + 1, n)));
+
+// Compare what a student typed. 'ok', 'accent' (right, but an accent is missing) or 'no'.
+const tidy = (t) => t.normalize('NFC').toLowerCase().replace(/[.,;:!?¡¿«»"'…]/g, '').replace(/\s+/g, ' ').trim();
+const bare = (t) => tidy(t).normalize('NFD').replace(/\u0301/g, '').normalize('NFC');
+export function checkTyped(text, answers) {
+  if (answers.some((a) => tidy(a) === tidy(text))) return 'ok';
+  return answers.some((a) => bare(a) === bare(text)) ? 'accent' : 'no';
+}
 export const lessonLevel = (state, lesson) => Math.min(...lesson[2].map((s) => level(state, s)));
 
 // Questions got wrong last time come first, then new ones, then the ones not seen for longest.
@@ -66,17 +78,22 @@ function spread(items, n) {
   return out;
 }
 
-// what: 'hoy' (today's mix), '1' '2' '3' (a lesson), 'final', or 's-<skill>' (one skill)
+// what: 'hoy' (today's mix), '<unit>-<lesson>-<level>' such as '2-1-3', '<unit>-final', or 's-<skill>' (one skill).
+// items: only the questions of that unit.
 export function makeRound(state, unit, items, what, { today = dayKey(), rnd = Math.random } = {}) {
   const pick = (list, n) => spread(rank(state, list, rnd), n);
   let out;
-  if (what === 'final') out = pick(items, 10);
+  if (what.endsWith('-final')) out = pick(items, 10);
   else if (what === 'hoy') {
     const now = currentLesson(state, unit);
     const old = items.filter((it) => it.l < now || state.q[it.id]?.[2] === 0);
     const back = rank(state, old.filter((it) => state.q[it.id]?.[2] === 0 || (due(state, it.s) || '') <= today), rnd).slice(0, 3);
     out = [...back, ...pick(items.filter((it) => it.l === now && !back.includes(it)), 8 - back.length)];
   } else if (what.startsWith('s-')) out = pick(items.filter((it) => it.s === what.slice(2)), 8);
-  else out = pick(items.filter((it) => it.l === Number(what)), 8);
+  else {
+    const [, l, n] = what.split('-').map(Number);
+    if (!unit.lessons[l - 1] || ![1, 2, 3].includes(n)) return [];
+    out = pick(items.filter((it) => it.l === l && it.k === (n === 1 ? 'end' : 'fix')), 8);
+  }
   return out.map((it) => ({ it, r: rnd() })).sort((a, b) => a.r - b.r).map((x) => x.it);
 }
