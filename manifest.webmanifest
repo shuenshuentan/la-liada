@@ -1,0 +1,17 @@
+{
+  "name": "La Liada",
+  "short_name": "La Liada",
+  "description": "Arregla chistes rotos en español, unidad a unidad.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FF4F8B",
+  "theme_color": "#FF4F8B",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
