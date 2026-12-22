@@ -31,7 +31,7 @@ const POSES = {
   point: ['M118 170L112 34M152 160V150M180 168V160M204 184V176', 'M101 166Q150 142 220 180L198 244H106Z', 'M136 160V194M164 160V194M191 170V196M112 214Q136 196 170 208', 'M109 42L111 74'],
   thumb: ['M122 150C120 126 112 112 104 88M146 138H214M146 168H224M146 198H218M146 222H204', 'M92 156Q96 134 130 124L166 122L188 244H104Z', 'M160 153H232M158 183H236M160 211H224M148 128Q134 176 150 232', 'M100 88L106 108'],
 };
-function glove(pose) {
+function glove(pose, { eight = false } = {}) {   // eight: the logo version, with the grade written on the palm
   const [thick, palm, crease, shine] = POSES[pose];
   return `<svg viewBox="0 0 300 300" aria-hidden="true">
     <path d="M108 262L92 640H208L192 262Z" fill="#1C0B33"/>
@@ -39,7 +39,8 @@ function glove(pose) {
     <path d="${palm}" fill="#1C0B33" stroke="#1C0B33" stroke-width="13" stroke-linejoin="round"/>
     <path d="${thick}" fill="none" stroke="#FFD91A" stroke-width="35" stroke-linecap="round"/>
     <path d="${palm}" fill="#FFD91A"/>
-    <path d="${crease}" fill="none" stroke="#1C0B33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${eight ? '<text x="150" y="226" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="88" fill="#1C0B33">8</text>'
+      : `<path d="${crease}" fill="none" stroke="#1C0B33" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`}
     <path d="${shine}" fill="none" stroke="#FFF6B8" stroke-width="7" stroke-linecap="round"/>
     <rect x="86" y="238" width="128" height="32" rx="16" fill="#FFB400" stroke="#1C0B33" stroke-width="7"/></svg>`;
 }
@@ -69,8 +70,9 @@ function home() {
   return `<div class="screen">
     <header class="hero rays">
       <h1 class="big tilt-l" tabindex="-1">LA<br>LIADA</h1>
+      <p class="class-tag tilt-l" lang="en">Advanced Spanish, Grade 8</p>
       <p class="tag">Chistes rotos en español. Arréglalos.</p>
-      <div class="glove">${glove('open')}</div>
+      <div class="glove">${glove('open', { eight: true })}</div>
       <a class="btn yellow" href="#/ronda/hoy">Ronda de hoy <small>8 chistes</small></a>
       <div class="stats"><span>${state.rounds ? `${state.rounds} ${state.rounds === 1 ? 'ronda' : 'rondas'}` : 'Primera vez'}</span><a href="#/nivel">Mi nivel: ${done} de 5</a></div>
     </header>

@@ -1,7 +1,7 @@
 // Offline support. Network first, so a new version shows up as soon as it's published;
 // the cache is only used when the phone is offline (or the network is very slow).
 // When you change any file, bump VERSION so phones pick up the new one.
-const VERSION = 'laliada-v1';
+const VERSION = 'laliada-v2';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'content.js', 'progress.js', 'fonts/rubik.woff2', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

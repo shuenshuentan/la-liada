@@ -1,7 +1,7 @@
 {
   "name": "La Liada",
   "short_name": "La Liada",
-  "description": "Arregla chistes rotos en español, unidad a unidad.",
+  "description": "Advanced Spanish for Grade 8: fix broken jokes, unit by unit.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
